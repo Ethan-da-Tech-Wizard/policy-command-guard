@@ -5,7 +5,7 @@
 # Last Modified: November 18, 2026
 # Purpose: Command-line interface for policy-as-code shell command evaluation.
 #          Accepts shell command strings via CLI arguments, evaluates them
-#          against zero-trust AST policies, and returns JSON or ANSI colored
+#          against allowlist and pattern policies, and returns JSON or ANSI colored
 #          verdicts with standard UNIX process exit codes.
 # ==============================================================================
 
@@ -20,7 +20,7 @@ def main() -> int:
     """Parse command-line arguments and evaluate the given shell command string.
 
     Returns:
-        0 if the command passed all zero-trust policy checks and is allowed.
+        0 if the command passed all policy checks and is allowed.
         1 if the command was blocked or violated security constraints.
     """
     # Step 1: Configure command-line argument parser with descriptive documentation
@@ -52,7 +52,7 @@ def main() -> int:
         parser.print_help()
         return 0
 
-    # Step 3: Instantiate the zero-trust command guard engine
+    # Step 3: Instantiate the command guard engine
     guard = PolicyCommandGuard()
 
     # Step 4: Perform multi-layered security evaluation on the input command

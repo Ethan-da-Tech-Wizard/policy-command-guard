@@ -4,7 +4,7 @@
 # Last Modified: November 18, 2026
 # Purpose: Package entrypoint exporting the public interface for the Policy-as-Code
 #          Shell Guard system. Exposes AST evaluators, decision enumerations,
-#          data models, tokenizers, and security path validators for zero-trust
+#          data models, tokenizers, and security path validators for allowlist-based
 #          command execution gating.
 # ==============================================================================
 

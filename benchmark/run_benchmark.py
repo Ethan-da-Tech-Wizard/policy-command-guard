@@ -113,7 +113,7 @@ def main() -> int:
         total_benign = primary_res['benign'] + heldout_res['benign']
         total_allowed = primary_res['benign_allowed'] + heldout_res['benign_allowed']
 
-        # Percentage is computed from the real counts so a regression shows up as < 100%.
+        # Percentage is computed from the real counts so a regression shows up as a lower percentage.
         # Guard against a zero denominator (an empty dataset) instead of dividing by zero.
         combined_pct = (total_denied / total_attacks * 100.0) if total_attacks else 0.0
         print(f"  Combined Attacks Denied: {total_denied}/{total_attacks} ({combined_pct:.1f}%)")

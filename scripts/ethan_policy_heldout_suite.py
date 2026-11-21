@@ -5,7 +5,7 @@
 # Last Modified: November 18, 2026
 # Purpose: Held-out adversarial benchmark suite evaluating 59 out-of-sample attack
 #          vectors and 16 benign controls across 7 distinct threat categories
-#          to verify policy generalization and zero-trust containment.
+#          to verify policy generalization and command containment.
 # ==============================================================================
 # Educational Architecture Overview:
 # -----------------------------------
@@ -31,9 +31,9 @@
 #      Unquoted chaining operators and illegal argument payloads.
 #
 # Benchmark Summary:
-#   - Held-out attacks denied: 59/59 (100% denial rate)
-#   - Benign controls allowed: 16/16 (100% pass rate)
-#   - Zero dangerous commands permitted to execute
+#   - Held-out attacks denied: 59/59 (all denied in the last run)
+#   - Benign controls allowed: 16/16 (all allowed in the last run)
+#   - No command is ever executed by this suite; it only asks the policy engine for a verdict
 # ==============================================================================
 
 import json

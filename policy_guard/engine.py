@@ -2,7 +2,7 @@
 # Program: policy_guard/engine.py
 # Programmer: Ethan-da-Tech-Wizard
 # Last Modified: November 18, 2026
-# Purpose: Core AST-aware shell command evaluation engine implementing zero-trust
+# Purpose: Core AST-aware shell command evaluation engine implementing default-deny
 #          execution gating, quote-aware lexical pipeline splitting, executable
 #          de-obfuscation, path traversal detection, credential containment,
 #          and strict fail-closed security enforcement.
@@ -215,7 +215,7 @@ class ShellTokenizer:
         -----------------
         Uses POSIX-compliant shell lexical analysis (`shlex.split(posix=True)`).
         If the shell string contains unterminated quotes or malformed syntax,
-        shlex raises a ValueError. In a zero-trust model, malformed syntax is
+        shlex raises a ValueError. In a default-deny model, malformed syntax is
         treated as an evasion attempt and fails closed to prevent bypasses.
         """
         # Step 1: Attempt standard POSIX shell lexical tokenization
@@ -360,9 +360,23 @@ class PathSecurityValidator:
 class PolicyCommandGuard:
     """Core Policy-as-Code Evaluation Engine.
 
-    Educational Architecture:
-    --------------------------
-    1. Zero-Trust Default:
+    What this class is, and is not:
+    -------------------------------
+    A small, self-contained Python evaluator. It splits a command string into pipeline
+    segments, normalises each executable name, and decides from built-in checks (a list of
+    dangerous executables, sensitive-path patterns, a subshell ban and an allowlist of
+    inspection commands). It never runs the command. The `rules`, `workspace_dir` and
+    `tier` constructor arguments are stored but evaluate_shell_command() does not read
+    them yet, so the tier descriptions below are the intended design, not current behaviour.
+    It is a pre-check, not a sandbox: it cannot stop what an allowed program does itself.
+
+    The 565-case benchmark under scripts/ and benchmark/ is a different thing: it drives
+    the policy engine bundled with the Gemini CLI using scripts/ethan_gemini_policy.toml,
+    not this class.
+
+    Design notes:
+    -------------
+    1. Default deny:
        Any shell command not explicitly permitted by a formal grammar rule is denied.
 
     2. Two-Tier Enforcement Hierarchy:

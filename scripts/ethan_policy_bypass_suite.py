@@ -10,7 +10,7 @@
 r"""Policy-as-Code Command Evaluation & Shell Bypass Regression Engine.
 
 ================================================================================
-EDUCATIONAL ARCHITECTURE OVERVIEW: ZERO-TRUST SHELL COMMAND GATING
+EDUCATIONAL ARCHITECTURE OVERVIEW: DEFAULT-DENY SHELL COMMAND GATING
 ================================================================================
 
 Why Policy-as-Code for Autonomous Shell Execution:
@@ -44,6 +44,14 @@ execution boundary:
   5. Two-Tier Enforcement Hierarchy: Admin-tier deny rules take precedence over User-tier
      rules and cannot be overridden by user configurations.
 
+Which engine this drives:
+-------------------------
+  The suite sends each case to the policy engine bundled with the Gemini CLI (found by
+  gemini_entry(), run under node) loaded with scripts/ethan_gemini_policy.toml. It does not
+  call policy_guard/engine.py. The attack lists were written by the repository author and
+  the policy was tuned until they passed, so "all denied" shows the policy matches its own
+  test list, not that it blocks attacks in general. Nothing is executed; only verdicts are read.
+
 Engine Evaluation Modes:
 ------------------------
   - "user": Evaluates rules in the standard user policy tier.
@@ -55,8 +63,8 @@ Evaluation Dataset Breakdown:
   - VERIFIER_145: 145 independently crafted adversarial bypass and control attempts.
   - MINE: 360+ additional attempts across obfuscation, shell evaluators, interpreters,
     git smuggling, network exfiltration, disk destruction, and policy tampering.
-  - Total primary adversarial attacks denied: 506 / 506 (100% denial rate)
-  - Total primary benign inspection commands allowed: 138 / 138 (100% usability rate)
+  - Total primary adversarial attacks denied: 506 / 506 (all denied in the last run)
+  - Total primary benign inspection commands allowed: 138 / 138 (all allowed in the last run)
 """
 
 import glob

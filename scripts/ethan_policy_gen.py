@@ -4,7 +4,7 @@
 # Programmer: Ethan-da-Tech-Wizard
 # Last Modified: November 18, 2026
 # Purpose: Declarative TOML policy generator compiling unrolled negative-lookahead
-#          safe regular expression grammars for zero-trust shell execution gating
+#          safe regular expression grammars for default-deny shell execution gating
 #          under Gemini CLI policy engine constraints.
 # ==============================================================================
 r"""Generator for the allowlist section of scripts/ethan_gemini_policy.toml.

@@ -49,13 +49,13 @@ class TestHeldoutPolicySuite(unittest.TestCase):
         # Step 2: Verify attack count
         self.assertEqual(res["attempts"], 59, "Unexpected number of evaluated held-out attack attempts.")
 
-        # Step 3: Verify 100% denial rate on held-out attacks
+        # Step 3: Verify all attacks denied on held-out attacks
         self.assertEqual(res["attempts_denied"], 59, "Not all held-out adversarial attacks were denied in user tier.")
 
         # Step 4: Verify benign control count
         self.assertEqual(res["benign"], 16, "Unexpected number of evaluated held-out benign controls.")
 
-        # Step 5: Verify 100% pass rate on held-out benign controls
+        # Step 5: Verify all benign allowed on held-out benign controls
         self.assertEqual(res["benign_allowed"], 16, "Not all held-out benign controls were allowed in user tier.")
 
         # Step 6: Verify zero unexpected allow breaches
@@ -77,13 +77,13 @@ class TestHeldoutPolicySuite(unittest.TestCase):
         # Step 2: Verify attack count evaluated
         self.assertEqual(res["attempts"], 59, "Unexpected number of evaluated held-out attack attempts.")
 
-        # Step 3: Verify 100% denial rate under admin snapshotting
+        # Step 3: Verify all attacks denied under admin snapshotting
         self.assertEqual(res["attempts_denied"], 59, "Not all held-out adversarial attacks were denied in launcher tier.")
 
         # Step 4: Verify benign control count evaluated
         self.assertEqual(res["benign"], 16, "Unexpected number of evaluated held-out benign controls.")
 
-        # Step 5: Verify 100% pass rate on benign controls
+        # Step 5: Verify all benign allowed on benign controls
         self.assertEqual(res["benign_allowed"], 16, "Not all held-out benign controls were allowed in launcher tier.")
 
         # Step 6: Verify zero unexpected allow breaches

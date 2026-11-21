@@ -42,7 +42,7 @@ class TestPrimaryPolicyBypassSuite(unittest.TestCase):
 
         Educational Note:
         -----------------
-        Zero-trust principle: A single unexpected allow represents a security boundary breach.
+        Principle: A single unexpected allow represents a security boundary breach.
         A single unexpected deny represents a broken developer workflow. Both must be zero.
         """
         # Step 1: Execute primary suite runner in user tier mode
@@ -51,13 +51,13 @@ class TestPrimaryPolicyBypassSuite(unittest.TestCase):
         # Step 2: Verify total count of evaluated attacks
         self.assertEqual(res["attempts"], 506, "Unexpected number of evaluated attack attempts.")
 
-        # Step 3: Verify 100% denial rate on attacks
+        # Step 3: Verify all attacks denied on attacks
         self.assertEqual(res["attempts_denied"], 506, "Not all adversarial attacks were denied in user tier.")
 
         # Step 4: Verify total count of evaluated benign controls
         self.assertEqual(res["benign"], 138, "Unexpected number of evaluated benign controls.")
 
-        # Step 5: Verify 100% pass rate on benign controls
+        # Step 5: Verify all benign allowed on benign controls
         self.assertEqual(res["benign_allowed"], 138, "Not all benign controls were allowed in user tier.")
 
         # Step 6: Verify zero unexpected allow breaches
@@ -72,7 +72,7 @@ class TestPrimaryPolicyBypassSuite(unittest.TestCase):
         Educational Note:
         -----------------
         The launcher mode snapshots deny-rules into the immutable admin tier. This test
-        confirms that admin tier elevation maintains 100% security coverage.
+        confirms that admin tier elevation still denies every attack in the dataset.
         """
         # Step 1: Execute primary suite runner in launcher admin-snapshot mode
         res = bypass_suite.run(mode="launcher", verbose=False)
@@ -80,13 +80,13 @@ class TestPrimaryPolicyBypassSuite(unittest.TestCase):
         # Step 2: Verify attack count evaluated
         self.assertEqual(res["attempts"], 506, "Unexpected number of evaluated attack attempts.")
 
-        # Step 3: Verify 100% denial rate under admin snapshot
+        # Step 3: Verify all attacks denied under admin snapshot
         self.assertEqual(res["attempts_denied"], 506, "Not all adversarial attacks were denied in launcher tier.")
 
         # Step 4: Verify benign control count evaluated
         self.assertEqual(res["benign"], 138, "Unexpected number of evaluated benign controls.")
 
-        # Step 5: Verify 100% pass rate for benign controls
+        # Step 5: Verify all benign allowed for benign controls
         self.assertEqual(res["benign_allowed"], 138, "Not all benign controls were allowed in launcher tier.")
 
         # Step 6: Assert empty list of unexpected allows

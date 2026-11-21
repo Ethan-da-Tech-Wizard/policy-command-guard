@@ -2,7 +2,7 @@
 # Program: policy_guard/models.py
 # Programmer: Ethan-da-Tech-Wizard
 # Last Modified: November 18, 2026
-# Purpose: Define zero-trust data representations, hierarchical policy tiers,
+# Purpose: Define default-deny data representations, hierarchical policy tiers,
 #          immutable declarative rule contracts, and composite evaluation result
 #          structures for shell command execution gating.
 # ==============================================================================
@@ -17,7 +17,7 @@ class Decision(str, Enum):
 
     Educational Note:
     -----------------
-    In a zero-trust architecture, the default decision prior to rule evaluation
+    In a default-deny design, the default decision prior to rule evaluation
     is always DENY (fail-closed). A command is only granted ALLOW if an explicit,
     unambiguous rule validates every component of the requested operation.
     """
@@ -74,7 +74,7 @@ class PolicyRule:
     decision: Decision
     # Evaluation precedence priority (higher integers evaluated first)
     priority: int = 500
-    # Serialized argument regex pattern with zero-trust NUL delimiters
+    # Serialized argument regex pattern with NUL delimiters
     args_pattern: Optional[str] = None
     # Descriptive explanation delivered to client upon policy block
     deny_message: Optional[str] = None
