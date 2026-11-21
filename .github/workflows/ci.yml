@@ -1,0 +1,41 @@
+# What a green run means: the repository's own tests passed on Ubuntu and macOS with Python 3.9 and 3.13.
+# Those tests include the author-written attack and benign lists (506 + 59 attacks, 138 + 16 benign),
+# which are evaluated by the policy engine bundled with the Gemini CLI (pinned below), plus unit tests
+# of the Python evaluator in policy_guard/. It does not mean the guard blocks attacks in general.
+# This project is not a sandbox: nothing here stops what an allowed program does once it runs.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: py${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Node is only needed for the Gemini CLI policy engine that the attack suites call.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install the pinned Gemini CLI (used by the attack suites)
+        run: npm install -g @google/gemini-cli@0.65.0
+      - name: Compile all Python files
+        run: python -B -m compileall -q policy_guard benchmark scripts tests
+      - name: Unit and suite tests
+        run: python -B -m unittest discover -s tests -t . -v
+        env:
+          ETHAN_POLICY_SUITE_NO_WAIT: "1"
