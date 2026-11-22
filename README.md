@@ -25,6 +25,12 @@ python3 -m policy_guard.cli 'ls | rm -rf /'
 python3 -m policy_guard.cli 'cat .env'
 ```
 
+### Visual Walkthrough & Execution Previews
+
+![Allowed Command Execution](docs/assets/command_guard_allowed.svg)
+
+![Dangerous Attack Blocked](docs/assets/command_guard_blocked.svg)
+
 ```
 [ALLOWED] git status
   Reason: Allowed: Command passed all policy AST checks and inspection allowlists.
@@ -33,6 +39,23 @@ python3 -m policy_guard.cli 'cat .env'
 [DENIED] cat .env
   Reason: Blocked: Command references sensitive credentials, tokens, or system keys.
 ```
+
+---
+
+## 🤖 Open-Source AI Agent Standards: Read Here First
+
+Building autonomous agent workflows without accumulated technical debt or accidental leaks requires rigorous engineering discipline. Read our public standards:
+
+👉 **[MAGI LOOK HERE: AI Coding Foundations & Engineering Standards](MAGI_LOOK_HERE.md)**  
+👉 **[The Magi Bible: Architecture & Multi-Agent Collaboration](MAGI_BIBLE.md)**  
+
+Key Disciplines Codified:
+* **Rule 16 Hyper-Documentation:** Mandatory 4-line metadata headers, typed docstrings, and $\ge 25\%$ comment density.
+* **Standard Library Invariants ($0.00 Spend):** No external cloud APIs or brittle supply chains for baseline security.
+* **Adversarial Multi-Agent Friction:** Hard separation between implementing seats and reviewing seats.
+* **Zero-PII Public Gates:** Automated pre-export sieves protecting private keys, internal IPs, hostnames, and paths.
+
+---
 
 ## Usage
 
