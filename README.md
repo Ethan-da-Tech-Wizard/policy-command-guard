@@ -1,3 +1,9 @@
+![policy-command-guard](assets/hero-banner.svg)
+
+[![CI](https://github.com/Ethan-da-Tech-Wizard/policy-command-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/policy-command-guard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-Python%20stdlib%20only-brightgreen.svg)](pyproject.toml)
+
 # policy-command-guard
 
 Checks a shell command string against a policy and says **allow** or **deny**. It never runs the command.
@@ -110,6 +116,10 @@ print(result.decision, result.message)
 - The benchmark runner prints the banner `VERDICT: ZERO DANGEROUS COMMANDS EXECUTED`. Nothing is ever executed by the suites (they only ask for verdicts), so that line only restates that every attack case was denied.
 
 Report a bypass or vulnerability privately via the Security tab (see [SECURITY.md](SECURITY.md)).
+
+## Live Execution Proof (Real Run)
+
+![Real live terminal run of policy-command-guard](assets/live-run-screenshot.png)
 
 ## Tests
 

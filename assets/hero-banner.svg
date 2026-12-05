@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="policy-command-guard: Zero-Trust Policy-as-Code Shell Guardrail for AI Coding Agents">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b101b" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#0b1320" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="14%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="88%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="shieldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172554" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#064e3b" stop-opacity="0.65" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Base container -->
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="16" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1" />
+  <rect x="1" y="1" width="1198" height="278" rx="15.5" fill="url(#grid)" />
+  <rect x="1" y="1" width="1198" height="278" rx="15.5" fill="url(#glowLeft)" />
+  <rect x="1" y="1" width="1198" height="278" rx="15.5" fill="url(#glowRight)" />
+
+  <!-- Top accent bar -->
+  <rect x="40" y="26" width="140" height="3" rx="1.5" fill="url(#accentLine)" />
+
+  <!-- Shield + Terminal Emblem -->
+  <g transform="translate(56, 62)">
+    <path d="M 64 4 L 120 24 L 120 74 C 120 112 95 140 64 154 C 33 140 8 112 8 74 L 8 24 Z"
+          fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M 64 16 L 108 32 L 108 73 C 108 103 88 126 64 139 C 40 126 20 103 20 73 L 20 32 Z"
+          fill="#0b1120" fill-opacity="0.6" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1" />
+    <!-- Terminal prompt inside shield -->
+    <polyline points="42,66 56,78 42,90" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="64" y1="90" x2="86" y2="90" stroke="#34d399" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Main Title & Tagline -->
+  <g transform="translate(226, 0)">
+    <text x="0" y="114" fill="#f8fafc" font-family="'Inter', 'Segoe UI', 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="-0.8">policy-command-guard</text>
+    <text x="2" y="156" fill="#94a3b8" font-family="'Inter', 'Segoe UI', 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" letter-spacing="0.1">Zero-Trust Policy-as-Code Shell Guardrail for AI Coding Agents</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 188)" font-family="'JetBrains Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13.5" font-weight="600">
+      <!-- Pill 1: 565-Vector Benchmark -->
+      <rect x="0" y="0" width="214" height="36" rx="18" fill="#0f2922" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="4" fill="#34d399" />
+      <text x="31" y="23" fill="#a7f3d0">565-Vector Benchmark</text>
+
+      <!-- Pill 2: AST + Regex Gate -->
+      <rect x="228" y="0" width="176" height="36" rx="18" fill="#0c233a" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2" />
+      <circle cx="246" cy="18" r="4" fill="#38bdf8" />
+      <text x="259" y="23" fill="#bae6fd">AST + Regex Gate</text>
+
+      <!-- Pill 3: Python Stdlib -->
+      <rect x="418" y="0" width="154" height="36" rx="18" fill="#1b1c36" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.2" />
+      <circle cx="436" cy="18" r="4" fill="#818cf8" />
+      <text x="449" y="23" fill="#c7d2fe">Python Stdlib</text>
+
+      <!-- Pill 4: v1.0.0 -->
+      <rect x="586" y="0" width="96" height="36" rx="18" fill="#1e293b" stroke="#64748b" stroke-opacity="0.7" stroke-width="1.2" />
+      <text x="634" y="23" text-anchor="middle" fill="#e2e8f0">v1.0.0</text>
+    </g>
+  </g>
+
+  <!-- Right-side subtle status motif -->
+  <g transform="translate(990, 56)" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5">
+    <rect x="0" y="0" width="166" height="72" rx="10" fill="#0b1120" fill-opacity="0.75" stroke="#1e293b" stroke-width="1" />
+    <text x="14" y="24" fill="#64748b">PRE-EXECUTION GATE</text>
+    <text x="14" y="45" fill="#34d399" font-weight="700">ALLOW  git status</text>
+    <text x="14" y="62" fill="#f87171" font-weight="700">DENY   rm -rf /</text>
+  </g>
+</svg>
