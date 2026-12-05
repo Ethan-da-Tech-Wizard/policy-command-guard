@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       # Node is only needed for the Gemini CLI policy engine that the attack suites call.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "24"
       - name: Install the pinned Gemini CLI (used by the attack suites)
